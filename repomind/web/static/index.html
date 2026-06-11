@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepoMind — Codebase Intelligence Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🧠</div>
+        <div>
+          <h1>RepoMind</h1>
+          <p>Codebase intelligence playground</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="repo-input">Repository</label>
+        <input id="repo-input" type="text" placeholder="https://github.com/pallets/flask" value="https://github.com/pallets/flask" />
+      </div>
+
+      <div class="chips" id="popular-chips"></div>
+
+      <button class="btn btn-primary" id="btn-index" style="width:100%">Build index</button>
+      <button class="btn btn-ghost" id="btn-force" style="width:100%">Force rebuild</button>
+
+      <div class="stats" id="stats-panel">
+        <h3>Index status</h3>
+        <p style="color:var(--text-dim);margin:0;font-size:0.78rem">Index a repo to see stats</p>
+      </div>
+
+      <div class="status-pills" id="status-pills"></div>
+    </aside>
+
+    <main class="main">
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-panel="chat">Chat</button>
+        <button class="tab" data-panel="search">Search</button>
+        <button class="tab" data-panel="impact">Impact</button>
+        <button class="tab" data-panel="docs">Docs</button>
+        <button class="tab" data-panel="diagram">Diagram</button>
+        <button class="tab" data-panel="issue">Issue trace</button>
+      </nav>
+
+      <!-- Chat -->
+      <section class="panel active" id="panel-chat">
+        <div class="chat-messages" id="chat-messages">
+          <div class="empty">
+            <div class="icon">💬</div>
+            <p>Ask anything about the codebase.<br />Try: <em>"How does routing work?"</em></p>
+          </div>
+        </div>
+        <div class="query-bar">
+          <input id="chat-input" type="text" placeholder="How does auth work? What would break if I changed url_for?" />
+          <button class="btn btn-primary" id="btn-chat">Ask</button>
+        </div>
+      </section>
+
+      <!-- Search -->
+      <section class="panel" id="panel-search">
+        <div class="query-bar">
+          <input id="search-input" type="text" placeholder="rate limiting, blueprint registration, middleware..." />
+          <button class="btn btn-primary" id="btn-search">Search</button>
+        </div>
+        <div id="search-results"></div>
+      </section>
+
+      <!-- Impact -->
+      <section class="panel" id="panel-impact">
+        <div class="query-bar">
+          <input id="impact-input" type="text" placeholder="Symbol name: url_for, login, register_blueprint..." />
+          <button class="btn btn-primary" id="btn-impact">Analyze</button>
+        </div>
+        <div id="impact-results"></div>
+      </section>
+
+      <!-- Docs -->
+      <section class="panel" id="panel-docs">
+        <button class="btn btn-primary" id="btn-docs" style="margin-bottom:1.25rem">Generate architecture docs</button>
+        <div id="docs-results"></div>
+      </section>
+
+      <!-- Diagram -->
+      <section class="panel" id="panel-diagram">
+        <div class="query-bar">
+          <input id="diagram-input" type="text" placeholder="Optional symbol for call graph (leave empty for modules)" />
+          <button class="btn btn-primary" id="btn-diagram">Render</button>
+        </div>
+        <div class="diagram-wrap" id="diagram-results">
+          <div class="empty">
+            <div class="icon">◇</div>
+            <p>Generate a Mermaid module or call graph</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Issue -->
+      <section class="panel" id="panel-issue">
+        <div class="query-bar">
+          <input id="issue-input" type="number" placeholder="Issue number: 342" min="1" />
+          <button class="btn btn-primary" id="btn-issue">Trace issue</button>
+        </div>
+        <div id="issue-results"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="loading" id="loading">
+    <div style="text-align:center">
+      <div class="spinner"></div>
+      <div class="loading-text" id="loading-text">Working...</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

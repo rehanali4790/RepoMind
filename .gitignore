@@ -1,0 +1,33 @@
+# secrets
+.env
+
+# repomind index cache (per-repo)
+.repomind/
+
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# virtualenv
+.venv/
+venv/
+env/
+
+# test / tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
